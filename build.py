@@ -31,7 +31,8 @@ def mail(topic=''):
             + (f' ({topic.lower()})' if topic else '') +
             '.\r\n\r\nLocation:\r\nWork required:\r\nApproximate budget:\r\nPreferred time to call:\r\n\r\nRegards,\r\n')
     return html.escape(f'mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}')
-SIZES = {'kitchen': (1280, 960), 'bedroom': (1200, 1600), 'living': (1080, 1188), 'showroom': (1600, 1200)}
+SIZES = {'kitchen': (1280, 960), 'bedroom': (1200, 1600), 'living': (1080, 1188), 'showroom': (1600, 1200),
+         'passage': (1200, 1600), 'drawingroom': (1600, 700), 'office': (1600, 1200)}
 
 NAV = [('about.html', 'About'), ('services.html', 'Services'), ('projects.html', 'Projects'),
        ('how-we-work.html', 'How we work'), ('contact.html', 'Contact')]
@@ -94,6 +95,45 @@ PROJECTS = [
         (45,36,'Panel cladding','Flat panels wrap the corner column and fascia.'),
         (30,13,'Lit canopy','Dark overhead panels with recessed lights.'),
         (38,86,'Stone-finish steps','Wide steps that turn the corner.')]),
+
+ dict(file='entrance-passage-design.html', img='passage', name='Entrance passage', wide=False,
+  title='Passage and Corridor Interior Design | SDInterior', desc='Entrance passage by SDInterior with a wood-finish ceiling band, panelled wall, wall lights and a slatted wooden partition.',
+  summary='Wood-finish ceiling band, panelled wall, wall lights and a slatted partition.',
+  alt='Long passage with wood-finish ceiling band, taupe panelled wall and glossy tiled floor',
+  body='A long, narrow passage given depth: warm wood overhead, framed panels and paired lights along one side, and a timber screen closing the view.',
+  dots=[(25,12,'Wood-finish ceiling band','A glossy wood-grain strip with recessed lights, running the length of the passage.'),
+        (57,30,'Recessed ceiling lights','Evenly spaced along a plain white ceiling.'),
+        (30,55,'Framed wall panelling','Moulded frames above raised vertical strips.'),
+        (33,45,'Up-and-down wall lights','Black fittings washing the panels with warm light.'),
+        (56,50,'Slatted wooden partition','Screens the far end while letting light through.'),
+        (77,66,'Stone door frames','Dark speckled stone around the doorways and window.'),
+        (11,62,'Glass-panel door','Wood-grain door with frosted, patterned glass.'),
+        (50,82,'Glossy floor tiles','Large light tiles that reflect the lighting.')]),
+ dict(file='drawing-room-design.html', img='drawingroom', name='Drawing room', wide=True,
+  title='Drawing Room Ceiling and Wall Design | SDInterior', desc='Drawing room by SDInterior with a layered false ceiling, ring chandelier, wall mouldings and a glass partition.',
+  summary='Layered false ceiling, ring chandelier, wall mouldings and a glass partition.',
+  alt='Drawing room with layered false ceiling, ring chandelier, grey wall panels and a frosted glass partition',
+  body='Raised ceiling panels step down the length of the room, grey mouldings frame the walls and a wood and glass partition separates the space beyond.',
+  dots=[(29,8,'Layered false ceiling','Floating panels with recessed lights around them.'),
+        (46,54,'Ring chandelier','A gold and white looped light at the centre.'),
+        (16,76,'Gold wall lights','Slim vertical lamps between the panels.'),
+        (13,92,'Grey wall mouldings','Raised frames on a light grey wall.'),
+        (4,80,'Wood-grain door','Full-height door with a long handle and glass above.'),
+        (42,83,'Frosted glass partition','Patterned glass set in a wood-finish frame.')]),
+ dict(file='office-lounge-design.html', img='office', name='Office lounge', wide=True,
+  title='Office and Lounge Interior Design | SDInterior', desc='Office lounge by SDInterior with a curved cove ceiling, TV unit, wooden slats, textured wall panels and wood-finish flooring.',
+  summary='Curved cove ceiling, TV unit, wooden slats and textured wall panels.',
+  alt='Office lounge with curved ceiling lights, oval table, TV unit, wooden slats and textured white wall',
+  body='Curves overhead and at the table are balanced by straight lines on the walls, with one wood tone carried through the ceiling, shelving and storage.',
+  dots=[(36,6,'Curved cove ceiling','Sweeping bands lit from hidden edges.'),
+        (58,15,'Wooden ceiling strip','A wood-finish band with spotlights.'),
+        (12,59,'Curved table','White tapered base with a wood-finish top.'),
+        (15,32,'Box wall shelves','Four open wooden boxes, stacked.'),
+        (34,36,'TV wall unit','White back panel with floating drawers.'),
+        (68,31,'Backlit wooden slats','Vertical fins with warm light between them.'),
+        (90,23,'3D textured wall','Raised circular pattern in white.'),
+        (83,68,'Sideboard storage','Drawers and cabinets with metal handles.'),
+        (47,83,'Wood-finish flooring','Plank flooring across the room.')]),
 ]
 
 def e(s): return html.escape(s, quote=True)
@@ -149,7 +189,7 @@ def page(path, title, desc, body, og='kitchen', current=None, crumbs=(), noindex
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {chr(10).join(head)}
 <meta name="theme-color" content="#8f3b29">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -164,7 +204,7 @@ def page(path, title, desc, body, og='kitchen', current=None, crumbs=(), noindex
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/img/logo.png" width="222" height="164" alt="SDInterior home"></a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
 <nav id="nav" aria-label="Main"><ul>{links}</ul></nav>
 </div></header>
 <main id="main">
@@ -175,7 +215,7 @@ def page(path, title, desc, body, og='kitchen', current=None, crumbs=(), noindex
 <ul>{"".join(f'<li><a href="{link(h)}">{n}</a></li>' for h, n in NAV)}</ul>
 <ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="{mail()}">{EMAIL}</a></li></ul>
 </div><p class="wrap legal">&copy; {datetime.date.today().year} SDInterior, Gaya. All rights reserved.</p></footer>
-<div class="callbar"><a href="tel:{TEL}">Call</a><a href="{WA}">WhatsApp</a><a href="{mail()}">Email</a></div>
+<div class="callbar"><a href="tel:{TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a class="wa" href="{WA}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.500Z"/></svg>WhatsApp</a><a href="{mail()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</a></div>
 <script src="/assets/main.js?v={version("main.js")}" defer></script>
 </body>
 </html>
@@ -187,8 +227,8 @@ def room(p, lazy=True):
                    for i, (x, y, n, _) in enumerate(p['dots']))
     items = ''.join(f'<li><button type="button" data-part="{i}"><b>{e(n)}</b><span>{e(t)}</span></button></li>'
                     for i, (_, _, n, t) in enumerate(p['dots']))
-    return (f'<div class="room{" wide" if p["wide"] else ""}"><figure class="stage">'
-            f'{pic(p["img"], p["alt"], "(max-width:860px) 100vw, 700px", lazy)}{dots}<figcaption class="now" aria-live="polite"></figcaption></figure>'
+    return (f'<div class="room{" wide" if p["wide"] else ""}"><figure class="stage"><div class="pin">'
+            f'{pic(p["img"], p["alt"], "(max-width:860px) 100vw, 700px", lazy)}{dots}</div><figcaption class="now" aria-live="polite"></figcaption></figure>'
             f'<ul class="parts">{items}</ul></div>')
 
 def cards(tag):
@@ -245,7 +285,7 @@ FLOW = [('You tell us what you need', 'Which rooms or areas, what you want to ch
 def build():
     home = ('index.html', 'Home')
     bed = PROJECTS[1]
-    short = ''.join(f'<li><a href="/services#{i}"><h3>{n}</h3><p>{d}</p></a></li>' for i, n, d in SERVICES)
+    short = ''.join(f'<li><a href="/services#{i}">{shot(k, "thumb")}<h3>{n}</h3><p>{d}</p></a></li>' for k, (i, n, d) in enumerate(SERVICES))
     views = ''.join(shot(k) for k in range(len(SERVICES)))
     page('index.html', f'SDInterior {CITY} | Interior Designers in Bihar, Jharkhand, Bengal',
          f'SDInterior, {CITY}: modular kitchens, false ceilings, furniture, painting and civil work in {AREAS}.',
@@ -280,8 +320,8 @@ f'''<section><div class="wrap split"><div><h2>Practical, well finished, pleasant
          og='bedroom', current='services.html', crumbs=[home, ('services.html', 'Services')])
 
     page('projects.html', 'Interior Design Projects in Gaya | SDInterior',
-         'Photos of SDInterior work in Gaya: modular kitchen, bedroom interior, living area and showroom exterior.',
-         head('Our projects', 'Homes and a shopfront. Open a project to see what went into it.') +
+         'Photos of SDInterior work in Gaya: kitchen, bedroom, living and drawing rooms, passage, office lounge and showroom.',
+         head('Our projects', 'Homes, an office and a shopfront. Open a project to see what went into it.') +
          f'<section><div class="wrap">{cards("h2")}</div></section>{cta()}',
          og='showroom', current='projects.html', crumbs=[home, ('projects.html', 'Projects')])
 
@@ -296,11 +336,11 @@ f'''<section><div class="wrap">{view}
 <a class="btn ghost" href="{link(nxt["file"])}">Next: {nxt["name"].lower()}</a></div></div></div></section>''',
              og=p['img'], current='projects.html', crumbs=[home, ('projects.html', 'Projects'), (p['file'], p['name'])])
 
-    flow = ''.join(f'<li data-caption="Step {k + 1} of 4: {n.lower()}"><h2>{n}</h2><h3>{h}</h3><p>{t}</p></li>'
+    flow = ''.join(f'<li data-caption="Step {k + 1} of 4: {n.lower()}"><div class="mini s{k + 1}" aria-hidden="true">{DRAWING.replace("glow", f"glow{k}")}</div><h2>{n}</h2><h3>{h}</h3><p>{t}</p></li>'
                    for k, ((n, _), (h, t)) in enumerate(zip(STEPS, FLOW)))
     page('how-we-work.html', 'How We Work: From Discussion to Handover | SDInterior, Gaya',
          'How an SDInterior project runs: we discuss your needs and budget, agree design and cost, carry out the work and hand over.',
-         head('How we work', 'Four steps from the first conversation to the finished room. Scroll to watch it take shape.') +
+         head('How we work', 'Four steps from the first conversation to the finished room. See it take shape.') +
          f'''<section><div class="wrap flow"><figure class="drawing">{DRAWING}<figcaption></figcaption></figure><ol>{flow}</ol></div></section>
 <section class="tint"><div class="wrap split"><div><h2>Before you call</h2><p>A few things make the first conversation quicker.</p></div>
 <ul class="ticks"><li>The rooms or areas you want worked on</li><li>Photos of the space as it is now</li><li>Rough measurements, if you have them</li><li>The budget you have in mind</li></ul></div></section>{cta()}''',

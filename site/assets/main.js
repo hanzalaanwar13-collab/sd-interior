@@ -5,6 +5,10 @@
     menu.setAttribute('aria-expanded', open);
   });
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { menu.click(); menu.focus(); }
+  });
+
   // Annotated room photos: a dot and its list entry select together
   document.querySelectorAll('.room').forEach(function (room) {
     var btns = room.querySelectorAll('[data-part]');
@@ -36,8 +40,8 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  // Gentle entrance for content that starts below the screen
-  if (!still && canWatch) {
+  // Gentle entrance for content that starts below the screen (wide screens only)
+  if (!still && canWatch && innerWidth > 860) {
     var later = all('main section h2, main .intro p, .card, .room, .services li, .split .ticks li, .states li').filter(function (el) {
       return !el.closest('.flow') && el.getBoundingClientRect().top > innerHeight;
     });
