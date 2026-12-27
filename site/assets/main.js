@@ -86,10 +86,26 @@
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var text = 'Hello SDInterior, my name is ' + form.elements.fullname.value.trim() +
-        '.\nI am interested in: ' + form.service.value +
-        '\nLocation: ' + [form.place.value.trim(), form.region.value].filter(Boolean).join(', ') +
-        '\n\n' + form.details.value.trim();
+      var name = form.elements.fullname.value.trim();
+      var town = form.place.value.trim();
+      var where = [town, form.region.value].filter(Boolean).join(', ');
+      var service = form.service.value;
+      var details = form.details.value.trim();
+
+      if (e.submitter && e.submitter.value === 'email') {
+        var subject = 'Project enquiry: ' + service + ' | ' + name + (town ? ', ' + town : '');
+        var body = ['Dear ' + form.getAttribute('data-person') + ',', '',
+          'I would like to discuss a project with SDInterior.', '',
+          'Name: ' + name, 'Enquiry about: ' + service, 'Location: ' + where, '',
+          'Details:', details, '',
+          'Please let me know a convenient time to discuss the design, scope and cost.', '',
+          'Regards,', name].join('\r\n');
+        location.href = 'mailto:' + form.getAttribute('data-email') +
+          '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return;
+      }
+      var text = 'Hello SDInterior, my name is ' + name + '.\nI am interested in: ' + service +
+        '\nLocation: ' + where + '\n\n' + details;
       location.href = form.getAttribute('data-wa') + '?text=' + encodeURIComponent(text);
     });
   }

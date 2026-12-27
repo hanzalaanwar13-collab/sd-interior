@@ -121,7 +121,7 @@ footer.site ul{list-style:none;margin:0;padding:0}
 @media(max-width:860px){
  .js .now{display:block;padding:12px 0 0;min-height:4.8em;font-size:.975rem}
  .now b{display:block}
- .callbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;position:fixed;inset:auto 0 0;z-index:15;background:#fff;border-top:1px solid #fff;padding-bottom:env(safe-area-inset-bottom)}
+ .callbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;position:fixed;inset:auto 0 0;z-index:15;background:#fff;border-top:1px solid #fff;padding-bottom:env(safe-area-inset-bottom)}
  .callbar a{background:var(--green);color:#fff;text-align:center;padding:14px;font-weight:700;text-decoration:none}
  body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
 }
@@ -180,6 +180,8 @@ footer.site ul{list-style:none;margin:0;padding:0}
 
 .states{list-style:none;margin:0;padding:0}
 .states li{font:400 clamp(1.8rem,4vw,3rem)/1.2 "Young Serif",Georgia,serif;color:var(--wood);padding:14px 0;border-bottom:1px solid var(--line)}
+
+.send{display:flex;flex-wrap:wrap;gap:12px}
 
 @media(prefers-reduced-motion:reduce){
  .rv{opacity:1;translate:none}

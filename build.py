@@ -23,6 +23,14 @@ AREAS = ', '.join(STATES[:-1]) + ' and ' + STATES[-1] if len(STATES) > 1 else ST
 MAP = 'https://www.google.com/maps/search/?api=1&query=' + quote('SDInterior, ' + ADDRESS)
 WA_BASE = 'https://wa.me/' + TEL[1:]
 WA = WA_BASE + '?text=' + quote('Hello SDInterior, I would like to discuss a project.')
+
+def mail(topic=''):
+    """Email link with a ready subject and message."""
+    subject = f'Project enquiry: {topic}' if topic else 'Project enquiry for SDInterior'
+    body = (f'Dear {PERSON},\r\n\r\nI would like to discuss a project'
+            + (f' ({topic.lower()})' if topic else '') +
+            '.\r\n\r\nLocation:\r\nWork required:\r\nApproximate budget:\r\nPreferred time to call:\r\n\r\nRegards,\r\n')
+    return html.escape(f'mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}')
 SIZES = {'kitchen': (1280, 960), 'bedroom': (1200, 1600), 'living': (1080, 1188), 'showroom': (1600, 1200)}
 
 NAV = [('about.html', 'About'), ('services.html', 'Services'), ('projects.html', 'Projects'),
@@ -165,9 +173,9 @@ def page(path, title, desc, body, og='kitchen', current=None, crumbs=(), noindex
 <footer class="site"><div class="wrap">
 <div><h3>SDInterior</h3><p>Established in {CITY}, {STATE}. Working in {AREAS}.</p><address>{ADDRESS}</address></div>
 <ul>{"".join(f'<li><a href="{link(h)}">{n}</a></li>' for h, n in NAV)}</ul>
-<ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
+<ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="{mail()}">{EMAIL}</a></li></ul>
 </div><p class="wrap legal">&copy; {datetime.date.today().year} SDInterior, Gaya. All rights reserved.</p></footer>
-<div class="callbar"><a href="tel:{TEL}">Call</a><a href="{WA}">WhatsApp</a></div>
+<div class="callbar"><a href="tel:{TEL}">Call</a><a href="{WA}">WhatsApp</a><a href="{mail()}">Email</a></div>
 <script src="/assets/main.js?v={version("main.js")}" defer></script>
 </body>
 </html>
@@ -200,7 +208,7 @@ def cta(about=''):
     return (f'<section class="dark"><div class="wrap"><h2>Tell us about your space</h2>'
             f'<p>Share what you want done and your budget. We will discuss the design, scope and cost with you.</p>'
             f'<div class="actions"><a class="btn" href="{link("contact.html")}{q}">Send an enquiry</a>'
-            f'<a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></div></div></section>')
+            f'<a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a><a class="btn ghost" href="{mail(about)}">Email us</a></div></div></section>')
 
 def areas_band():
     items = ''.join(f'<li>{n}</li>' for n in STATES)
@@ -305,16 +313,17 @@ f'''<section><div class="wrap">{view}
          head('Contact us', 'Call, message or visit us at Anugrah College More.') +
 f'''<section><div class="wrap split"><div><h2>Reach us</h2><dl class="facts">
 <dt>Contact person</dt><dd>{PERSON}</dd><dt>Phone</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd>
-<dt>WhatsApp</dt><dd><a href="{WA}">Start a chat</a></dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+<dt>WhatsApp</dt><dd><a href="{WA}">Start a chat</a></dd><dt>Email</dt><dd><a href="{mail()}">{EMAIL}</a></dd>
 <dt>Areas we work in</dt><dd>{AREAS}</dd><dt>Office</dt><dd><address>{ADDRESS}</address><a href="{MAP}">Find on Google Maps</a></dd></dl></div>
-<div><h2>Send an enquiry</h2><form id="enquiry" data-wa="{WA_BASE}">
+<div><h2>Send an enquiry</h2><form id="enquiry" data-wa="{WA_BASE}" data-email="{EMAIL}" data-person="{PERSON}">
 <label>Your name<input name="fullname" autocomplete="name" required></label>
 <label>What is it about?<select name="service">{opts}</select></label>
 <label>State<select name="region">{regions}</select></label>
 <label>Town or locality<input name="place" autocomplete="address-level2"></label>
 <label>What would you like done?<textarea name="details" rows="5" required></textarea></label>
-<button class="btn" type="submit">Continue in WhatsApp</button>
-<p class="hint">This opens WhatsApp with your message filled in. You press send there.</p></form>
+<div class="send"><button class="btn" type="submit" value="whatsapp">Send on WhatsApp</button>
+<button class="btn ghost" type="submit" value="email">Send by email</button></div>
+<p class="hint">This opens WhatsApp or your email app with the message filled in. You press send there.</p></form>
 <noscript><p>Please call or email us using the details on this page.</p></noscript></div></div></section>''',
          og='showroom', current='contact.html', crumbs=[home, ('contact.html', 'Contact')])
 
