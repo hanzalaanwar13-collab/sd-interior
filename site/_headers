@@ -10,3 +10,9 @@
 
 /assets/img/*
   Cache-Control: public, max-age=86400
+
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
