@@ -1,0 +1,12 @@
+{
+  // "name" must match the Worker name in the Cloudflare dashboard
+  "name": "sd-interior",
+  "compatibility_date": "2026-12-01",
+  // Cloudflare rebuilds the pages from site.config.json before each deploy
+  "build": { "command": "python3 build.py" },
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
